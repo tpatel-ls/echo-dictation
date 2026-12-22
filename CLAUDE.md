@@ -1,29 +1,15 @@
-# Echo — Claude Code project notes
+# Echo: what the code won't tell you
 
-## Git conventions
-
-- **Never add Claude attribution to git history.** No `Co-Authored-By: Claude …`
-  trailers on commits, and no "Generated with Claude Code" footers in PR bodies.
-  Commits are authored by the repo owner only.
-
-## Commands
-
-- For local model setup and agent handoff, follow `docs/HANDOFF.md` and `AGENTS.md`.
-
-- `npm test` — unit suite (Vitest, `tests/*.test.ts`)
-- `npm run typecheck` — both tsconfig projects (node + web)
-- `npm run build` — bundle main/preload/renderers to `out/`
-- `npm run dev` — launch with hot reload
-- `npm run check:desktop` — desktop tests, typechecks, native helpers, and production bundle
-- `npm run check:android` — Android unit tests, lint, and debug APK
-- `npm run check` — all desktop, Android, and tracked-secret gates
-
-## Conventions
-
-- TDD for pure logic (`src/shared/`, stores, clients) — tests live in `tests/`,
-  mirroring existing style (vitest, mocked `fetch`, in-memory sql.js).
-- `secrets.local.json` is gitignored and must never be committed; public-facing
-  files must not contain personal endpoints (tailnet hostnames) or key material.
-- The branch `private-history` is local-only — never push it.
-- `ECHO_USER_DATA` env var redirects userData + single-instance lock for isolated
-  automated runs (see memory: echo-e2e-verification-recipe).
+- To set up a fork, follow `docs/HANDOFF.md`. For local transcription, run `npm run speech:start`
+  beside `npm run dev`.
+- `npm run check` is everything: desktop, Android and the scan for committed secrets.
+  `npm run check:desktop` and `npm run check:android` run one side.
+- GPU services stay optional. Fresh settings have to work with only the local `whisper-1` alias.
+- This repository is public. `secrets.local.json` is never committed, no file names a personal
+  endpoint such as a tailnet host, and packaged builds leave out `secrets.local.json`, user data,
+  model caches and recordings.
+- The original private history, including any local `private-history` branch, is never pushed here.
+- Set `ECHO_USER_DATA` for automated runs. It moves the user data folder and the single-instance
+  lock, so the run doesn't disturb the Echo you use every day.
+- Commits are authored by the person doing the work. Leave out AI co-author lines and generated
+  footers; your tool's own settings can switch them off (`attribution` in Claude Code).
